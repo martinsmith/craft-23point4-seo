@@ -1,0 +1,23 @@
+{# 23point4 SEO — default <head> output. `seo` is a martinsmith\seo23point4\models\SeoData. #}
+{% set _json = constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_PRETTY_PRINT') %}
+{% if seo.description %}<meta name="description" content="{{ seo.description }}">{% endif %}
+<title>{{ seo.title }}</title>
+{% if seo.canonical %}<link rel="canonical" href="{{ seo.canonical }}">{% endif %}
+<link rel="sitemap" type="application/xml" href="{{ seo.sitemapUrl }}">
+
+{% if seo.ogTitle %}<meta property="og:title" content="{{ seo.ogTitle }}">{% endif %}
+<meta property="og:type" content="website">
+{% if seo.ogDescription %}<meta property="og:description" content="{{ seo.ogDescription }}">{% endif %}
+{% if seo.ogImage %}<meta property="og:image" content="{{ seo.ogImage }}">{% endif %}
+{% if seo.canonical %}<meta property="og:url" content="{{ seo.canonical }}">{% endif %}
+{% if seo.twitterSite %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="{{ seo.twitterSite }}">
+{% endif %}
+
+{% if seo.schema %}
+<script type="application/ld+json">{{ seo.schema|json_encode(_json)|raw }}</script>
+{% endif %}
+{% if seo.breadcrumbs %}
+<script type="application/ld+json">{{ seo.breadcrumbs|json_encode(_json)|raw }}</script>
+{% endif %}

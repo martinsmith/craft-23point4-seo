@@ -1,0 +1,30 @@
+{
+  "name": "martinsmith/craft-23point4-seo",
+  "description": "SEO fields, meta tags, schema, breadcrumbs and sitemap for 23point4 Craft sites",
+  "type": "craft-plugin",
+  "version": "1.0.0-beta.1",
+  "keywords": ["craft", "cms", "craftcms", "seo", "schema", "sitemap"],
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "Martin Smith",
+      "homepage": "https://github.com/martinsmith"
+    }
+  ],
+  "require": {
+    "php": "^8.2",
+    "craftcms/cms": "^5.12.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "martinsmith\\seo23point4\\": "src/"
+    }
+  },
+  "extra": {
+    "name": "23point4 SEO",
+    "handle": "seo-23point4",
+    "hasCpSettings": false,
+    "class": "martinsmith\\seo23point4\\Plugin",
+    "documentationUrl": "https://github.com/martinsmith/craft-23point4-seo#readme"
+  }
+}
