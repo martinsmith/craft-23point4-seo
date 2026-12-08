@@ -2,15 +2,26 @@
   "name": "martinsmith/craft-23point4-seo",
   "description": "SEO fields, meta tags, schema, breadcrumbs and sitemap for 23point4 Craft sites",
   "type": "craft-plugin",
-  "version": "1.0.0-beta.1",
-  "keywords": ["craft", "cms", "craftcms", "seo", "schema", "sitemap"],
-  "license": "proprietary",
+  "keywords": [
+    "craft",
+    "cms",
+    "craftcms",
+    "seo",
+    "schema",
+    "sitemap"
+  ],
+  "license": "MIT",
   "authors": [
     {
       "name": "Martin Smith",
       "homepage": "https://github.com/martinsmith"
     }
   ],
+  "support": {
+    "issues": "https://github.com/martinsmith/craft-23point4-seo/issues",
+    "source": "https://github.com/martinsmith/craft-23point4-seo",
+    "docs": "https://github.com/martinsmith/craft-23point4-seo#readme"
+  },
   "require": {
     "php": "^8.2",
     "craftcms/cms": "^5.12.0"
