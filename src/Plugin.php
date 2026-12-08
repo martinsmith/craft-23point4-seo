@@ -62,17 +62,20 @@ class Plugin extends BasePlugin
             Craft::$app->getView()->registerTwigExtension(new Extension());
         });
 
+        // Prepended, so catch-all rules registered by other plugins (e.g. redirect managers) can't claim these URLs.
         Event::on(UrlManager::class, UrlManager::EVENT_REGISTER_SITE_URL_RULES, function(RegisterUrlRulesEvent $event) {
             $settings = $this->getSettings();
+            $rules = [];
             if ($settings->sitemap) {
-                $event->rules['sitemap.xml'] = self::HANDLE . '/sitemap/index';
+                $rules['sitemap.xml'] = self::HANDLE . '/sitemap/index';
                 if ($settings->redirectSeomaticSitemaps) {
-                    $event->rules['<seomaticSitemap:sitemaps-[^/]+\.xml>'] = self::HANDLE . '/sitemap/seomatic';
+                    $rules['<seomaticSitemap:sitemaps-[^/]+\.xml>'] = self::HANDLE . '/sitemap/seomatic';
                 }
             }
             if ($settings->robotsTxt) {
-                $event->rules['robots.txt'] = self::HANDLE . '/sitemap/robots';
+                $rules['robots.txt'] = self::HANDLE . '/sitemap/robots';
             }
+            $event->rules = $rules + $event->rules;
         });
     }
 

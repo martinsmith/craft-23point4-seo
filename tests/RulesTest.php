@@ -41,6 +41,7 @@ check('site name before', 'Deans Court Chambers | Contact Us', Rules::fullTitle(
 check('no site name', 'Contact Us', Rules::fullTitle('Contact Us', $site, 'noSiteName', false));
 check('empty position defaults to after', 'Contact Us | Deans Court Chambers', Rules::fullTitle('Contact Us', $site, '', false));
 check('homepage gets no suffix', 'Deans Court Chambers - Manchester and Preston', Rules::fullTitle('Deans Court Chambers - Manchester and Preston', $site, 'afterTitle', true));
+check('homepage title without the site name gets suffix', 'Barristers in Manchester | Deans Court Chambers', Rules::fullTitle('Barristers in Manchester', $site, 'afterTitle', true));
 check('title equal to site name', $site, Rules::fullTitle($site, $site, 'afterTitle', false));
 check('headline mentioning the site still gets suffix', 'Fiona Horlick QC joins Deans Court Chambers | Deans Court Chambers', Rules::fullTitle('Fiona Horlick QC joins Deans Court Chambers', $site, 'afterTitle', false));
 

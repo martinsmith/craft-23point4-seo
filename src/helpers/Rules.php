@@ -75,7 +75,8 @@ class Rules
     }
 
     /**
-     * Adds the site name. Skipped on the homepage, or when the title is the site name itself.
+     * Adds the site name. Skipped when the title is the site name itself, or on the homepage when the title
+     * already contains the site name. Inner pages always get it, even if the title mentions the site name.
      */
     public static function fullTitle(
         string $pageTitle,
@@ -84,7 +85,7 @@ class Rules
         bool $isHome,
         string $separator = ' | ',
     ): string {
-        if ($pageTitle === $siteName || $isHome || $siteName === '' || $position === self::POSITION_NONE) {
+        if ($pageTitle === $siteName || $siteName === '' || $position === self::POSITION_NONE || ($isHome && str_contains($pageTitle, $siteName))) {
             return $pageTitle;
         }
         if ($position === self::POSITION_BEFORE) {

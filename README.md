@@ -122,7 +122,7 @@ Available values: `title`, `pageTitle`, `siteName`, `description`, `ogTitle`, `o
 | Value | Order |
 |---|---|
 | Meta title | Template override → entry's own → `<entry title> \| <nearest ancestor's meta title>` → entry title → global default → site name |
-| Site name in `<title>` | Added to every page except the homepage, using **Site Name Position** |
+| Site name in `<title>` | Added to every page using **Site Name Position**, except on the homepage when its title already contains the site name |
 | Meta description | Template override → entry's own → nearest ancestor's → global default |
 | OG title / description | Entry's own OG value → the resolved meta title / description |
 | OG image | Entry's own → global |
