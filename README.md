@@ -25,6 +25,15 @@ composer require martinsmith/craft-23point4-seo
 php craft plugin/install seo-23point4
 ```
 
+With [DDEV](https://ddev.com), run the same commands through `ddev`:
+
+```sh
+ddev composer require martinsmith/craft-23point4-seo
+ddev craft plugin/install seo-23point4
+```
+
+To pin an exact version (recommended), add it to the require command, e.g. `martinsmith/craft-23point4-seo:1.0.0-beta.1`.
+
 On install the plugin creates the fields and global set below, skipping any that already exist (matched by handle):
 
 | Field | Type | Purpose |
@@ -41,6 +50,52 @@ Then add the SEO tab to your entry types (sections with URLs only):
 php craft seo-23point4/setup/entry-types --dry-run
 php craft seo-23point4/setup/entry-types --skip=pageNotFound
 ```
+
+With DDEV:
+
+```sh
+ddev craft seo-23point4/setup/entry-types --dry-run
+ddev craft seo-23point4/setup/entry-types --skip=pageNotFound
+```
+
+### Updating
+
+```sh
+composer update martinsmith/craft-23point4-seo     # or: ddev composer update martinsmith/craft-23point4-seo
+php craft up                                       # or: ddev craft up
+```
+
+If you pinned an exact version, change it in `composer.json` (or run `composer require` with the new version) first.
+
+### Developing the plugin locally with DDEV
+
+To work on the plugin against a real site, mount a local clone into the site's web container and point Composer at it.
+
+1. Create `.ddev/docker-compose.seo-plugin.yaml` in the site (keep it out of Git, e.g. in `.git/info/exclude`):
+
+   ```yaml
+   services:
+     web:
+       volumes:
+         - ${HOME}/path/to/craft-23point4-seo:/var/www/plugins/craft-23point4-seo:cached
+   ```
+
+2. Restart DDEV and install from the mounted folder:
+
+   ```sh
+   ddev restart
+   ddev composer config repositories.seo-23point4 '{"type": "path", "url": "/var/www/plugins/craft-23point4-seo", "options": {"symlink": true}}'
+   ddev composer require "martinsmith/craft-23point4-seo:@dev"
+   ```
+
+3. Before committing the site, switch back to the Packagist release:
+
+   ```sh
+   ddev composer config --unset repositories.seo-23point4
+   ddev composer require martinsmith/craft-23point4-seo:1.0.0-beta.1
+   ```
+
+Run the tests inside the container with `ddev exec php /var/www/plugins/craft-23point4-seo/tests/RulesTest.php`.
 
 ## Usage
 
@@ -115,6 +170,8 @@ return [
 ```sh
 php tests/RulesTest.php
 ```
+
+No Craft installation is needed; the tests cover the title, inheritance, schema and breadcrumb rules.
 
 ## Licence
 
