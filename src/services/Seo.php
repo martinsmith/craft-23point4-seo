@@ -110,7 +110,7 @@ class Seo extends Component
         if ($own = $this->json($this->value($page, 'schema'))) {
             $data->schema = $own;
         } elseif ($inheritedSchema && $entry) {
-            $data->schema = Rules::inheritSchema($inheritedSchema, (string)$entry->title, (string)$entry->getUrl());
+            $data->schema = Rules::inheritSchema($inheritedSchema, Rules::crumbName($entry->title, $entry->uri), (string)$entry->getUrl());
         } elseif ($site = $this->json($this->value($global, 'businessSchema'))) {
             $data->schema = $site;
         }
@@ -123,10 +123,10 @@ class Seo extends Component
             $crumbs = [[$settings->breadcrumbHomeName, UrlHelper::siteUrl()]];
             foreach (array_reverse($ancestors) as $ancestor) {
                 if ($ancestor->getUrl()) {
-                    $crumbs[] = [$ancestor->title, $ancestor->getUrl()];
+                    $crumbs[] = [Rules::crumbName($ancestor->title, $ancestor->uri), $ancestor->getUrl()];
                 }
             }
-            $crumbs[] = [$entry->title, $entry->getUrl()];
+            $crumbs[] = [Rules::crumbName($entry->title, $entry->uri), $entry->getUrl()];
             $data->breadcrumbs = Rules::breadcrumbList($crumbs);
         }
 

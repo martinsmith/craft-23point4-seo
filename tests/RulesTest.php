@@ -66,6 +66,10 @@ $crumbs = Rules::breadcrumbList([['Home', 'https://x.test/'], ['Areas', 'https:/
 check('breadcrumb type', 'BreadcrumbList', $crumbs['@type']);
 check('breadcrumb positions', [1, 2, 3], array_column($crumbs['itemListElement'], 'position'));
 check('breadcrumb last item', ['@type' => 'ListItem', 'position' => 3, 'name' => 'Family', 'item' => 'https://x.test/areas/family'], $crumbs['itemListElement'][2]);
+check('crumb name uses the title', 'Family', Rules::crumbName('Family', 'areas/family'));
+check('crumb name falls back to the readable slug', 'Why Choose Us', Rules::crumbName('', 'why-choose-us'));
+check('crumb name falls back on a nested path', 'Employment Law', Rules::crumbName(null, 'areas/employment-law'));
+check('crumb name is empty only with no title and no uri', '', Rules::crumbName(null, null));
 
 echo $failures ? "\n$failures of $count checks failed\n" : "All $count checks passed\n";
 exit($failures ? 1 : 0);
