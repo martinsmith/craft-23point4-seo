@@ -108,6 +108,21 @@ class Rules
     }
 
     /**
+     * The name to show for a page in breadcrumbs: its title, or, when the entry type has no title
+     * (no title field and no title format), the last part of its URL made readable
+     * ("why-choose-us" becomes "Why Choose Us"). Google rejects a breadcrumb item with no name.
+     */
+    public static function crumbName(?string $title, ?string $uri): string
+    {
+        $title = trim((string)$title);
+        if ($title !== '') {
+            return $title;
+        }
+        $slug = trim((string)basename(trim((string)parse_url((string)$uri, PHP_URL_PATH), '/')));
+        return ucwords(trim(str_replace(['-', '_'], ' ', $slug)));
+    }
+
+    /**
      * Builds a BreadcrumbList from [name, url] pairs, root first.
      */
     public static function breadcrumbList(array $crumbs): array
